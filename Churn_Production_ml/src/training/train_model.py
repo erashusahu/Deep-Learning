@@ -12,6 +12,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.utils.class_weight import compute_class_weight
 
 
 def load_data(csv_path: Path) -> pd.DataFrame:
@@ -80,6 +81,11 @@ def train(
         X, y, test_size=test_size, random_state=random_state, stratify=y
     )
 
+    classes = np.unique(y_train)
+    class_weights = compute_class_weight(class_weight="balanced", classes=classes, y=y_train)
+    class_weight_lookup = {cls: weight for cls, weight in zip(classes, class_weights)}
+    sample_weight = y_train.map(class_weight_lookup).to_numpy()
+
     pipeline, _ = build_preprocessor(df)
     X_train_transformed = pipeline.fit_transform(X_train)
     X_test_transformed = pipeline.transform(X_test)
@@ -89,7 +95,7 @@ def train(
         X_test_transformed = X_test_transformed.toarray()
 
     classifier = build_classifier(random_state)
-    classifier.fit(X_train_transformed, y_train)
+    classifier.fit(X_train_transformed, y_train, sample_weight=sample_weight)
 
     y_pred = classifier.predict(X_test_transformed)
     y_pred_prob = classifier.predict_proba(X_test_transformed)[:, 1]
