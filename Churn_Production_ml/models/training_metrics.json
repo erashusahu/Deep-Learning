@@ -27,5 +27,60 @@
       "f1-score": 0.7870273145477503,
       "support": 1407.0
     }
+  },
+  "best_hyperparams": {
+    "hidden_layer_sizes": [
+      64,
+      32,
+      16
+    ],
+    "alpha": 0.0001,
+    "learning_rate_init": 0.0005
+  },
+  "cross_validation": {
+    "folds": 5,
+    "details": [
+      {
+        "params": {
+          "hidden_layer_sizes": [
+            64,
+            32,
+            16
+          ],
+          "alpha": 0.0001,
+          "learning_rate_init": 0.0005
+        },
+        "roc_auc_mean": 0.8407063268186905,
+        "roc_auc_std": 0.0023414239267579963,
+        "accuracy_mean": 0.800766438079871
+      },
+      {
+        "params": {
+          "hidden_layer_sizes": [
+            128,
+            64
+          ],
+          "alpha": 0.0001,
+          "learning_rate_init": 0.00075
+        },
+        "roc_auc_mean": 0.8391053099861991,
+        "roc_auc_std": 0.0023158177127097597,
+        "accuracy_mean": 0.8001993689346399
+      },
+      {
+        "params": {
+          "hidden_layer_sizes": [
+            128,
+            64,
+            32
+          ],
+          "alpha": 5e-05,
+          "learning_rate_init": 0.00075
+        },
+        "roc_auc_mean": 0.8397001270753222,
+        "roc_auc_std": 0.0033032766990833,
+        "accuracy_mean": 0.7980654540748806
+      }
+    ]
   }
 }
